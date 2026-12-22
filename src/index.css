@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --font-serif: "Roboto", ui-serif, serif;
+}
+
+/* Glassmorphism Keyframes - Yin-Yang balance with Orange & Blue */
+@keyframes floatYin {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    filter: blur(100px) brightness(0.9);
+  }
+  50% {
+    transform: translateY(-25px) translateX(15px) scale(1.15);
+    filter: blur(130px) brightness(1.2);
+  }
+}
+
+@keyframes floatYang {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1.1);
+    filter: blur(110px) brightness(1.1);
+  }
+  50% {
+    transform: translateY(30px) translateX(-20px) scale(0.9);
+    filter: blur(100px) brightness(1.3);
+  }
+}
+
+@keyframes rotationSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-yin {
+  animation: floatYin 14s infinite ease-in-out alternate;
+}
+
+.animate-float-yang {
+  animation: floatYang 18s infinite ease-in-out alternate;
+}
+
+.animate-rotate-slow {
+  animation: rotationSlow 25s infinite linear;
+}
+
+/* Elegant Glass UI Components showing energetic Orange and tranquil Blue harmony */
+
+/* General Glass Surface */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 
+    0 12px 40px -15px rgba(15, 23, 42, 0.12), 
+    0 1px 1px 0 rgba(255, 255, 255, 0.5) inset;
+}
+
+/* Solid Glass Surface */
+.glass-surface-dense {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 
+    0 20px 50px -12px rgba(15, 23, 42, 0.08),
+    0 1px 2px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* Yin Glass (The Shadow/Cool Deep Blue side - luxurious dark midnight-indigo glass) */
+.glass-yin {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid rgba(147, 197, 253, 0.15); /* light blue border */
+  box-shadow: 
+    0 15px 45px -12px rgba(0, 0, 0, 0.5),
+    0 1px 0px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+/* Yang Glass (The Warm Active Orange side - bright festive amber-orange clear glass) */
+.glass-yang {
+  background: rgba(255, 247, 237, 0.65); /* soft sunset-orange bloom */
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(253, 186, 116, 0.4); /* warm orange border */
+  box-shadow: 
+    0 15px 45px -12px rgba(234, 88, 12, 0.08),
+    0 1px 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(234, 88, 12, 0.8); /* warm orange focus border */
+  box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.15);
+}
+
+.glass-input-yin {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input-yin:focus {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(253, 186, 116, 0.7); /* orange highlighting */
+  box-shadow: 0 0 0 1px rgba(253, 186, 116, 0.2);
+}
+
+.glass-tile-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-tile-hover:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(253, 186, 116, 0.5);
+  box-shadow: 0 16px 36px -12px rgba(234, 88, 12, 0.08);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+/* Custom dual-scrollbar for dark cards */
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(147, 197, 253, 0.25);
+}
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 197, 253, 0.45);
+}
+
+/* Moving Vertical Futuristic Tech CSS Styles & Keyframes */
+@keyframes verticalFlowUp {
+  0% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+}
+
+@keyframes verticalFlowDown {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+@keyframes cyberpunkPulse {
+  0%, 100% {
+    opacity: 0.25;
+    filter: drop-shadow(0 0 3px rgba(14, 165, 233, 0.3));
+  }
+  50% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.7));
+  }
+}
+
+@keyframes verticalGridMove {
+  0% {
+    background-position-y: 0px;
+  }
+  100% {
+    background-position-y: 60px;
+  }
+}
+
+.animate-vertical-flow-up {
+  animation: verticalFlowUp 16s infinite linear;
+}
+
+.animate-vertical-flow-down {
+  animation: verticalFlowDown 20s infinite linear;
+}
+
+.animate-cyber-pulse {
+  animation: cyberpunkPulse 5s infinite ease-in-out;
+}
+
+.animate-tech-grid-move {
+  animation: verticalGridMove 4s infinite linear;
+}
+
+/* Futuristic technology laser tracks */
+.tech-track-line {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(59, 130, 246, 0.02) 0%, rgba(59, 130, 246, 0.15) 50%, rgba(59, 130, 246, 0.02) 100%);
+}
+
+

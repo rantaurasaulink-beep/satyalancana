@@ -1,0 +1,6 @@
+{
+  "name": "Satyalancana Pemerintah Kota Jambi",
+  "description": "Sistem Informasi Pengajuan Tanda Kehormatan Satyalancana Karya Satya bagi Pegawai Negeri Sipil di lingkungan Pemerintah Kota Jambi",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
